@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useSheCook } from "@/context/SheCookContext";
@@ -11,7 +11,6 @@ import { formatRupee, formatServing } from "@/lib/formatters";
 import {
   Search,
   ArrowLeft,
-  Store,
   ChefHat,
   Star,
   Users,
@@ -21,12 +20,10 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  MapPin,
   Sparkles,
   Info,
   Trash2,
 } from "lucide-react";
-import { DishCategory, DietaryType } from "@/types";
 
 type SortOption =
   | "top-rated"
@@ -63,6 +60,7 @@ export default function CustomerMarketplacePage() {
     "All",
     "Breakfast",
     "Main Course",
+    "Breads & Rice",
     "Snacks",
     "Desserts",
     "Regional Specials",
@@ -75,12 +73,19 @@ export default function CustomerMarketplacePage() {
   const filteredDishes = useMemo(() => {
     return dishes
       .filter((dish) => {
-        // 1. Search by dish name (case-insensitive)
-        if (
-          searchQuery.trim() &&
-          !dish.name.toLowerCase().includes(searchQuery.toLowerCase().trim())
-        ) {
-          return false;
+        // 1. Search by dish name, description, or seller name (case-insensitive)
+        if (searchQuery.trim()) {
+          const query = searchQuery.toLowerCase().trim();
+          const seller = getSellerById(dish.sellerId);
+          const matchesName = dish.name.toLowerCase().includes(query);
+          const matchesDesc = dish.description.toLowerCase().includes(query);
+          const matchesSeller =
+            seller?.name.toLowerCase().includes(query) ||
+            seller?.kitchenName.toLowerCase().includes(query);
+
+          if (!matchesName && !matchesDesc && !matchesSeller) {
+            return false;
+          }
         }
 
         // 2. Category filter
@@ -152,6 +157,7 @@ export default function CustomerMarketplacePage() {
     selectedDietary,
     selectedSellerId,
     sortOption,
+    getSellerById,
   ]);
 
   // Handle Add to Cart with critical availability enforcement
@@ -486,8 +492,6 @@ export default function CustomerMarketplacePage() {
             {filteredDishes.map((dish) => {
               const seller = getSellerById(dish.sellerId);
               const isSellerAvailable = seller?.isAvailable ?? false;
-              // CRITICAL AVAILABILITY RULE: If seller is unavailable, order is never allowed
-              const canOrderDish = isSellerAvailable && dish.isAvailable;
 
               return (
                 <Card

@@ -3,11 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useSheCook } from "@/context/SheCookContext";
-import { formatRupee, formatRating, formatServing } from "@/lib/formatters";
+import { formatRupee, formatServing } from "@/lib/formatters";
 import {
   ChefHat,
   Sparkles,
@@ -30,7 +30,6 @@ import {
   Smartphone,
   Info,
   Shield,
-  Users,
   MapPin,
 } from "lucide-react";
 
@@ -504,7 +503,7 @@ export default function SellerPortalPage() {
               <ShoppingBag className="w-8 h-8 mx-auto text-stone-300" />
               <p>No demo orders for this kitchen yet.</p>
               <p className="text-xs text-stone-400">
-                Switch to Sunita or Fatima's kitchen to see sample orders.
+                Switch to Sunita or Fatima&apos;s kitchen to see sample orders.
               </p>
             </div>
           ) : (

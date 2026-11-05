@@ -37,7 +37,6 @@ export function SheCookProvider({ children }: { children: React.ReactNode }) {
   const [orders] = useState<Order[]>(DEMO_ORDERS);
   const [reviews] = useState<Review[]>(DEMO_REVIEWS);
   const [currentSellerId, setCurrentSellerIdState] = useState<string>("seller-1");
-  const [isHydrated, setIsHydrated] = useState<boolean>(false);
 
   // Hydrate from localStorage once mounted on client
   useEffect(() => {
@@ -47,6 +46,7 @@ export function SheCookProvider({ children }: { children: React.ReactNode }) {
       const storedSellerId = localStorage.getItem(STORAGE_KEY_CURRENT_SELLER);
 
       if (storedSellers) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSellers(JSON.parse(storedSellers));
       }
       if (storedDishes) {
@@ -63,8 +63,6 @@ export function SheCookProvider({ children }: { children: React.ReactNode }) {
       }
     } catch {
       // Fallback gracefully to memory state if storage is restricted
-    } finally {
-      setIsHydrated(true);
     }
   }, []);
 

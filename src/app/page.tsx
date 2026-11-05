@@ -1,13 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { useSheCook } from "@/context/SheCookContext";
-import { formatRupee, formatRating, formatServing, formatAvailability } from "@/lib/formatters";
+import { formatRupee, formatServing } from "@/lib/formatters";
 import {
   UtensilsCrossed,
   Store,
@@ -17,7 +17,6 @@ import {
   Sparkles,
   Heart,
   Clock,
-  MapPin,
   Mic,
   Volume2,
   CheckCircle2,
@@ -25,10 +24,13 @@ import {
   Users,
   Compass,
   Award,
+  X,
+  Info,
 } from "lucide-react";
 
 export default function HomePage() {
   const { sellers, dishes, getSellerById } = useSheCook();
+  const [showVoiceModal, setShowVoiceModal] = useState(false);
 
   // Featured dishes selection: pick 4 representative dishes representing diverse women home chefs
   const curatedDishIds = ["dish-101", "dish-201", "dish-102", "dish-301"];
@@ -243,7 +245,6 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {displayDishes.map((dish) => {
               const seller = getSellerById(dish.sellerId);
-              const availability = formatAvailability(dish.isAvailable, "dish");
 
               return (
                 <Card
@@ -755,8 +756,18 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="pt-2 text-xs text-stone-400 italic">
-                  * Note: This is an architectural introduction of our upcoming voice assistant. Full voice recognition engine will be integrated in subsequent releases.
+                <div className="pt-3 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowVoiceModal(true)}
+                    className="inline-flex items-center gap-2 bg-[#C85A32] hover:bg-[#B04B25] text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-md transition-all cursor-pointer"
+                  >
+                    <Mic className="w-4 h-4 animate-pulse" />
+                    <span>Try Assistant Concept Demo</span>
+                  </button>
+                  <span className="text-xs text-stone-400 italic">
+                    * Stage 2 concept preview · No microphone access or real AI used
+                  </span>
                 </div>
               </div>
 
@@ -881,6 +892,72 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+      {/* Voice Assistant Demo Modal */}
+      {showVoiceModal && (
+        <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full border border-[#ECE5DC] shadow-2xl animate-scale-in overflow-hidden">
+            <div className="bg-gradient-to-r from-stone-900 to-[#2E2825] p-6 text-white">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#C85A32] flex items-center justify-center">
+                    <Mic className="w-5 h-5 animate-pulse" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg">SheCook Voice Assistant</h3>
+                    <p className="text-xs text-stone-300">Concept Preview · Stage 2</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowVoiceModal(false)}
+                  className="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                  aria-label="Close voice modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 flex items-start gap-2">
+                <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Demo Notice:</strong> This voice assistant is a design
+                  concept for Stage 2. No speech recognition or microphone
+                  access is active in this prototype.
+                </span>
+              </div>
+
+              <p className="text-sm text-stone-700 leading-relaxed">
+                The SheCook Voice Assistant is designed to let busy home chefs manage their
+                kitchen entirely <strong>hands-free</strong> — even while cooking, without
+                touching their phone.
+              </p>
+
+              <div className="flex gap-3">
+                <Link href="/seller" className="flex-1">
+                  <Button
+                    variant="outline"
+                    fullWidth
+                    size="sm"
+                    onClick={() => setShowVoiceModal(false)}
+                  >
+                    View in Chef Dashboard
+                  </Button>
+                </Link>
+                <Button
+                  variant="primary"
+                  className="flex-1"
+                  size="sm"
+                  onClick={() => setShowVoiceModal(false)}
+                >
+                  Understood
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

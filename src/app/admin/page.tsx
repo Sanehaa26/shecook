@@ -2,13 +2,12 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useSheCook } from "@/context/SheCookContext";
 import { DEMO_METRICS, DEMO_REVIEWS } from "@/data/mockData";
-import { formatRupee, formatRating } from "@/lib/formatters";
+import { formatRupee } from "@/lib/formatters";
 import {
   LayoutDashboard,
   Users,
