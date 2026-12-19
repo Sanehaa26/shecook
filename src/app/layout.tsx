@@ -1,7 +1,10 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SheCookProvider } from "@/context/SheCookContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { DemoBanner } from "@/components/layout/DemoBanner";
@@ -33,12 +36,18 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#24201E]">
-        <SheCookProvider>
-          <DemoBanner />
-          <Navbar />
-          <main className="flex-1 flex flex-col">{children}</main>
-          <Footer />
-        </SheCookProvider>
+        <AuthProvider>
+          <SheCookProvider>
+            <CartProvider>
+              <DemoBanner />
+              <Suspense fallback={<div className="h-20 bg-white" />}>
+                <Navbar />
+              </Suspense>
+              <main className="flex-1 flex flex-col">{children}</main>
+              <Footer />
+            </CartProvider>
+          </SheCookProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { connectDB, getDbConnectionState } from "@/lib/mongodb";
+import { checkGroqHealth } from "@/services/groqService";
 
 export async function GET() {
   try {
     await connectDB();
     const dbState = getDbConnectionState();
+    const aiHealth = await checkGroqHealth({ pingApi: false });
 
     return NextResponse.json(
       {
@@ -14,6 +16,12 @@ export async function GET() {
           status: dbState.status,
           connected: dbState.readyState === 1,
           name: dbState.dbName || "shecook",
+        },
+        ai: {
+          status: aiHealth.status,
+          configured: aiHealth.configured,
+          chatModel: aiHealth.chatModel,
+          sttModel: aiHealth.sttModel,
         },
         timestamp: new Date().toISOString(),
       },

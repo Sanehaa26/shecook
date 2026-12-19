@@ -6,9 +6,30 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "node scripts/seed.mjs",
+    "test:stage2": "node scripts/test-stage2-audit.mjs",
+    "test:stage5:task1": "tsx --env-file=.env.local scripts/test-stage5-review-model-validation.mjs",
+    "test:stage5:task2": "node --env-file=.env.local scripts/test-stage5-review-apis.mjs",
+    "test:stage5:task3": "node --env-file=.env.local scripts/test-stage5-review-ui-integration.mjs",
+    "test:stage5:task4": "node --env-file=.env.local scripts/test-stage5-review-moderation.mjs",
+    "test:stage5:task5": "tsx --env-file=.env.local scripts/test-stage5-rating-calculations.mjs",
+    "test:stage5:task6": "tsx --env-file=.env.local scripts/test-stage5-recommendations.mjs",
+    "test:stage5:task7": "tsx --env-file=.env.local scripts/test-stage5-marketplace-recommendations.mjs",
+    "test:stage5:task8": "tsx --env-file=.env.local scripts/test-stage5-complete-audit.mjs",
+    "test:ai:task2": "tsx --env-file=.env.local scripts/test-stage5-task2-groq-integration.mjs",
+    "test:ai:task3": "tsx --env-file=.env.local scripts/test-stage5-task3-speech-to-text.mjs",
+    "test:ai:task4": "tsx scripts/test-stage5-task4-assistant-ui.mjs",
+    "test:ai:task5": "tsx --env-file=.env.local scripts/test-stage5-task5-conversation-intent.mjs",
+    "test:ai:task6": "tsx --env-file=.env.local scripts/test-stage5-task6-action-execution.mjs",
+    "test:ai:task7": "tsx --env-file=.env.local scripts/test-stage5-task7-voice-dish-management.mjs",
+    "test:ai:task8": "tsx --env-file=.env.local scripts/test-stage5-task8-availability-orders.mjs",
+    "test:ai:task9": "tsx --env-file=.env.local scripts/test-stage5-task9-spoken-responses-guided-help.mjs",
+    "test:ai:task10": "tsx --env-file=.env.local scripts/test-stage5-task10-complete-integration.mjs"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.15",
     "lucide-react": "^1.55.0",
     "mongoose": "^9.12.0",
     "next": "16.4.0",
@@ -17,12 +38,14 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
